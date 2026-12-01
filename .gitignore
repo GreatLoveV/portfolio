@@ -49,3 +49,4 @@ __pycache__/
 /design-refs/
 
 # local tooling settings
+/.claude/

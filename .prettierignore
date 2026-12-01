@@ -1,5 +1,6 @@
 .next
 node_modules
 drizzle
+.claude
 package-lock.json
 AGENTS.md
