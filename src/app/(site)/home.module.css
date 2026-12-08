@@ -178,7 +178,7 @@
 }
 
 @media (max-width: 47.99rem) {
-  .project {
+  .card {
     margin-bottom: var(--space-6);
   }
 

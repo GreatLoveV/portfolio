@@ -6,6 +6,7 @@ import { useState } from 'react'
 import { Heading, Meta, Text } from '@/components/ui/type'
 import type { Project } from '@/lib/content'
 
+import { LiveLink } from './LiveLink'
 import { ProjectCover } from './ProjectCover'
 import { Reveal } from './Reveal'
 import styles from './ProjectIndex.module.css'
@@ -46,18 +47,23 @@ export function ProjectIndex({ projects }: { projects: Project[] }) {
         {shown.map((project) => (
           <li key={project.id} className={styles.item}>
             <Reveal>
-              <Link href={`/projects/${project.slug}`} className={styles.row}>
+              {/* The title link stretches over the row, so the live link can sit
+                  beside it without nesting one link in another. */}
+              <div className={styles.row}>
                 <Meta className={styles.year}>
                   {project.publishedAt?.getUTCFullYear()}
                 </Meta>
                 <div className={styles.copy}>
                   <Heading as="h2" size="h3" className={styles.title}>
-                    {project.title}
+                    <Link href={`/projects/${project.slug}`} className={styles.rowLink}>
+                      {project.title}
+                    </Link>
                   </Heading>
                   <Text muted className={styles.summary}>
                     {project.summary}
                   </Text>
                   <Meta as="p">{project.stack.join(', ')}</Meta>
+                  {project.liveUrl && <LiveLink href={project.liveUrl} />}
                 </div>
                 <div className={styles.cover}>
                   <ProjectCover
@@ -66,7 +72,7 @@ export function ProjectIndex({ projects }: { projects: Project[] }) {
                     ratio="3 / 2"
                   />
                 </div>
-              </Link>
+              </div>
             </Reveal>
           </li>
         ))}

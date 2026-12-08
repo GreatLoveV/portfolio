@@ -3,6 +3,7 @@ import Link from 'next/link'
 
 import specimen from '@/app/styleguide/specimen.png'
 import { Markdown } from '@/components/Markdown'
+import { LiveLink } from '@/components/site/LiveLink'
 import { ProjectCover } from '@/components/site/ProjectCover'
 import { Reveal } from '@/components/site/Reveal'
 import { SideArt } from '@/components/site/SideArt'
@@ -94,7 +95,7 @@ export default async function HomePage() {
                     key={project.id}
                     span={place.span}
                     start={place.start}
-                    className={place.className}
+                    className={[styles.card, place.className].filter(Boolean).join(' ')}
                   >
                     <Link href={`/projects/${project.slug}`} className={styles.project}>
                       <Reveal look="mask">
@@ -114,6 +115,7 @@ export default async function HomePage() {
                         <Meta as="p">{project.stack.join(', ')}</Meta>
                       </Reveal>
                     </Link>
+                    {project.liveUrl && <LiveLink href={project.liveUrl} />}
                   </Cell>
                 )
               })}

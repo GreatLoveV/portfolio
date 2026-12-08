@@ -128,3 +128,12 @@
   border-radius: var(--radius-full);
   pointer-events: none;
 }
+
+/* Raised above stretched card links so it gets its own clicks */
+.liveLink {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  margin-top: var(--space-3);
+  padding-block: var(--space-2);
+}

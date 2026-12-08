@@ -37,14 +37,31 @@
 }
 
 .row {
+  position: relative;
   display: grid;
   gap: var(--space-4);
   padding-block: var(--space-6);
+}
+
+.rowLink {
+  color: inherit;
   text-decoration: none;
 }
 
-.row:hover {
-  color: inherit;
+/* Makes the whole row open the case study */
+.rowLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.rowLink:focus-visible {
+  outline: none;
+}
+
+.rowLink:focus-visible::after {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
 }
 
 .title {
